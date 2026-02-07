@@ -1,36 +1,172 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Certificate Generator - Professional Next.js Setup
 
-## Getting Started
+A production-ready Next.js project with modern best practices, type safety, state management, and form validation.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Core Framework
+- **Next.js 14+** - React framework with App Router
+- **React 19** - UI library
+- **TypeScript** - Type safety and better DX
+
+### State Management
+- **Redux Toolkit** - Predictable state management with minimal boilerplate
+- **React-Redux** - React bindings for Redux
+
+### UI & Styling
+- **Tailwind CSS v4** - Utility-first CSS framework
+- **shadcn/ui** - High-quality React components built on Radix UI
+- **Lucide React** - Beautiful icon library
+
+### Forms & Validation
+- **React Hook Form** - Performant form library with minimal re-renders
+- **Zod** - TypeScript-first schema validation
+- **@hookform/resolvers** - Integration between React Hook Form and Zod
+
+### Development Tools
+- **ESLint** - Code quality and styling
+- **Prettier** - Code formatting
+- **TypeScript Compiler** - Type checking
+
+## 📁 Project Structure
+
+```
+src/
+├── app/                      # Next.js App Router
+│   ├── layout.tsx           # Root layout with providers
+│   ├── page.tsx             # Home page
+│   └── globals.css          # Global styles
+├── components/               
+│   ├── ui/                  # shadcn/ui components
+│   ├── forms/               # Form components (ExampleForm)
+│   ├── common/              # Reusable components
+│   └── providers/           # App providers (Redux, Notifications)
+├── store/                    # Redux store configuration
+│   ├── index.ts             # Store setup
+│   └── slices/              # Redux slices (appSlice)
+├── hooks/                    # Custom React hooks
+│   ├── useAppDispatch.ts    # Typed dispatch hook
+│   ├── useAppSelector.ts    # Typed selector hook
+│   └── index.ts             # Hook exports
+├── types/                    # TypeScript type definitions
+│   └── index.ts             # API response types, etc.
+├── utils/                    # Utility functions
+│   ├── cn.ts                # Tailwind class merging
+│   ├── api.ts               # API client functions
+│   └── validation.ts        # Common validation schemas
+├── constants/                # App constants
+│   └── index.ts             # Routes, notification timeout, etc.
+├── lib/                      # Library utilities (shadcn)
+│   └── utils.ts
+├── .env.local               # Local environment variables
+├── .env.example             # Environment variables template
+├── .prettierrc               # Prettier configuration
+├── .eslintrc.json           # ESLint configuration
+└── tsconfig.json            # TypeScript configuration
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎯 Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. **Type-Safe Redux Store**
+- Strongly typed actions and selectors
+- Middleware configuration for async operations
+- Redux DevTools enabled in development
+- Example app slice with theme and notification state
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. **Form Handling with Validation**
+- React Hook Form for performance (minimal re-renders)
+- Zod for schema validation with TypeScript support
+- Example form component showing best practices
+- Field-level error handling and messages
 
-## Learn More
+### 3. **Professional UI Components**
+- Built-in shadcn/ui components (Button, Card, Form, Input, etc.)
+- Responsive design with Tailwind CSS
+- Dark mode support ready
+- Lucide icons for rich iconography
 
-To learn more about Next.js, take a look at the following resources:
+### 4. **Performance Optimizations**
+- Next.js App Router for server components
+- Code splitting and lazy loading ready
+- Image optimization with Next.js Image component
+- CSS optimization with Tailwind CSS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 5. **Best Practices**
+- ESLint configuration for code quality
+- Prettier for consistent code formatting
+- TypeScript strict mode enabled
+- Path aliases (@/*) for cleaner imports
+- Environment variable management
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 6. **Notification System**
+- Redux-based notification state
+- Automatic notification dismissal
+- Built-in providers for easy integration
+- Toast-like notification UI
 
-## Deploy on Vercel
+## 🚀 Getting Started
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Prerequisites
+- Node.js 18+ (v20+ recommended)
+- npm, yarn, pnpm, or bun
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Installation
+
+1. **Project already created** ✓
+
+2. **Dependencies already installed** ✓
+
+3. **Environment Setup**:
+```bash
+# Environment file is ready at .env.local
+# Customize as needed for your setup
+```
+
+### Development
+
+**Start the development server:**
+```bash
+npm run dev
+```
+
+Visit http://localhost:3000 to see your application.
+
+### Build & Production
+
+**Build for production:**
+```bash
+npm run build
+```
+
+**Start production server:**
+```bash
+npm start
+```
+
+## 📝 Scripts
+
+```bash
+# Development
+npm run dev                 # Start development server with hot reload
+
+# Building
+npm run build              # Build for production
+npm start                  # Start production server
+
+# Code Quality
+npm run lint               # Run ESLint
+npm run lint:fix          # Fix ESLint issues
+npm run format            # Format code with Prettier
+npm run format:check      # Check code formatting
+
+# Testing
+npm run type-check        # TypeScript type checking
+npm test                  # Run tests (Jest setup ready)
+npm run test:watch       # Run tests in watch mode
+```
+
+## 📄 License
+
+MIT
+
+**Happy coding! 🚀**
