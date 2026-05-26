@@ -8,15 +8,16 @@ import { useAppDispatch } from '@/hooks';
 import { setCertificateData } from '@/store/slices/certificateSlice';
 import { Input } from '@/components/ui/input';
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
-import { Select, SelectItem, SelectTrigger, SelectValue, SelectContent } from '@/components/ui/select';
-import { Upload } from 'lucide-react';
+import { Upload, RectangleHorizontal, RectangleVertical } from 'lucide-react';
 
 const certificateSchema = z.object({
   name: z.string().optional(),
   event: z.string().optional(),
   date: z.string().optional(),
   organization: z.string().optional(),
-  template: z.enum(['default', 'modern', 'classic']),
+  heading: z.string().optional(),
+  description: z.string().optional(),
+  template: z.enum(['horizontal', 'vertical']),
   color: z.string().min(4, 'Primary color is required'),
   logo: z.string().optional(),
 });
@@ -28,15 +29,34 @@ const defaultValues: CertificateFormValues = {
   event: '',
   date: '',
   organization: '',
-  template: 'default',
+  heading: 'This Certificate is Proudly Presented to',
+  description: 'for outstanding achievement and demonstrated excellence in',
+  template: 'horizontal',
   color: '#2563eb',
   logo: '',
 };
 
+const headingSuggestions = [
+  'This Certificate is Proudly Presented to',
+  'Certificate of Achievement Awarded to',
+  'Certificate of Appreciation Presented to',
+  'Certificate of Completion Awarded to',
+  'Certificate of Excellence Presented to',
+  'In Recognition of Outstanding Performance by',
+];
+
+const descriptionSuggestions = [
+  'for outstanding achievement and demonstrated excellence in',
+  'for exceptional performance and dedication in',
+  'for successfully completing the program of',
+  'in recognition of exemplary contribution to',
+  'for remarkable skills and leadership in',
+  'for dedicated service and commitment to',
+];
+
 const templates = [
-  { value: 'default', label: 'Default - Clean & Professional' },
-  { value: 'modern', label: 'Modern - Contemporary Design' },
-  { value: 'classic', label: 'Classic - Traditional Style' },
+  { value: 'horizontal', label: 'Landscape (Horizontal)', description: 'Wide format — best for printing & framing' },
+  { value: 'vertical', label: 'Portrait (Vertical)', description: 'Tall format — best for digital sharing' },
 ];
 
 export function CertificateForm() {
@@ -74,6 +94,76 @@ export function CertificateForm() {
                 />
               </FormControl>
               <FormMessage className="text-red-500 text-sm" />
+            </FormItem>
+          )}
+        />
+
+        {/* Certificate Heading */}
+        <FormField
+          control={form.control}
+          name="heading"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="font-semibold text-xs sm:text-sm text-gray-700">Certificate Heading</FormLabel>
+              <FormControl>
+                <Input 
+                  placeholder="e.g. This Certificate is Proudly Presented to" 
+                  {...field}
+                  className="w-full rounded-lg border-gray-300 focus:ring-2 focus:ring-blue-500 transition-all text-xs sm:text-sm px-2 sm:px-3 py-2 h-auto text-gray-900 font-medium placeholder:text-gray-700 placeholder:font-medium"
+                />
+              </FormControl>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {headingSuggestions.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => field.onChange(suggestion)}
+                    className={`text-[10px] sm:text-xs px-2 py-1 rounded-full border transition-all duration-150 cursor-pointer ${
+                      field.value === suggestion
+                        ? 'bg-blue-100 border-blue-400 text-blue-700 font-semibold'
+                        : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-blue-50 hover:border-blue-300'
+                    }`}
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+              <FormMessage className="text-red-500 text-xs" />
+            </FormItem>
+          )}
+        />
+
+        {/* Description / Achievement Line */}
+        <FormField
+          control={form.control}
+          name="description"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="font-semibold text-xs sm:text-sm text-gray-700">Description Line</FormLabel>
+              <FormControl>
+                <Input 
+                  placeholder="e.g. for outstanding achievement and demonstrated excellence in" 
+                  {...field}
+                  className="w-full rounded-lg border-gray-300 focus:ring-2 focus:ring-blue-500 transition-all text-xs sm:text-sm px-2 sm:px-3 py-2 h-auto text-gray-900 font-medium placeholder:text-gray-700 placeholder:font-medium"
+                />
+              </FormControl>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {descriptionSuggestions.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => field.onChange(suggestion)}
+                    className={`text-[10px] sm:text-xs px-2 py-1 rounded-full border transition-all duration-150 cursor-pointer ${
+                      field.value === suggestion
+                        ? 'bg-blue-100 border-blue-400 text-blue-700 font-semibold'
+                        : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-blue-50 hover:border-blue-300'
+                    }`}
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+              <FormMessage className="text-red-500 text-xs" />
             </FormItem>
           )}
         />
@@ -136,24 +226,43 @@ export function CertificateForm() {
           )}
         />
 
-        {/* Template Selection */}
+        {/* Template Selection - Visual Cards */}
         <FormField
           control={form.control}
           name="template"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="font-semibold text-xs sm:text-sm text-gray-700">Certificate Template</FormLabel>
+              <FormLabel className="font-semibold text-xs sm:text-sm text-gray-700">Certificate Orientation</FormLabel>
               <FormControl>
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="w-full rounded-lg border-gray-300 focus:ring-2 focus:ring-blue-500 text-xs sm:text-sm h-auto py-2 text-gray-900 font-medium data-placeholder:text-gray-700 data-placeholder:font-medium">
-                    <SelectValue placeholder="Choose a template" />
-                  </SelectTrigger>
-                  <SelectContent className="w-auto min-w-full">
-                    {templates.map(t => (
-                      <SelectItem key={t.value} value={t.value} className="text-xs sm:text-sm">{t.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                  {templates.map(t => {
+                    const isSelected = field.value === t.value;
+                    const Icon = t.value === 'horizontal' ? RectangleHorizontal : RectangleVertical;
+                    return (
+                      <button
+                        key={t.value}
+                        type="button"
+                        onClick={() => field.onChange(t.value)}
+                        className={`relative flex flex-col items-center gap-1 sm:gap-2 p-3 sm:p-4 rounded-xl border-2 transition-all duration-200 cursor-pointer ${
+                          isSelected
+                            ? 'border-blue-500 bg-blue-50 shadow-md ring-2 ring-blue-200'
+                            : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50'
+                        }`}
+                      >
+                        {isSelected && (
+                          <div className="absolute top-1.5 right-1.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blue-500 flex items-center justify-center">
+                            <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                          </div>
+                        )}
+                        <Icon className={`w-8 h-8 sm:w-10 sm:h-10 ${isSelected ? 'text-blue-600' : 'text-gray-400'}`} />
+                        <span className={`text-xs sm:text-sm font-bold ${isSelected ? 'text-blue-700' : 'text-gray-700'}`}>{t.label}</span>
+                        <span className={`text-[10px] sm:text-xs text-center leading-tight ${isSelected ? 'text-blue-600' : 'text-gray-500'}`}>{t.description}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </FormControl>
               <FormMessage className="text-red-500 text-xs" />
             </FormItem>

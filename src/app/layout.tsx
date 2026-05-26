@@ -45,6 +45,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth bg-white">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white overflow-x-hidden`}
+        suppressHydrationWarning
       >
         {children}
       </body>

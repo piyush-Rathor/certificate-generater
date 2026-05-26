@@ -3,7 +3,9 @@ export type CertificateData = {
   event: string;
   date: string;
   organization: string;
-  template: 'default' | 'modern' | 'classic';
+  heading: string;
+  description: string;
+  template: 'horizontal' | 'vertical';
   logo: string; // base64 or url
   color: string;
 };
